@@ -1,0 +1,27 @@
+<section class="wrap reveal" id="shelf">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="shelf">
+    {% assign items = collections[section.settings.collection].products %}
+    {% for product in items limit: 3 %}
+      <article class="card">
+        <a href="{{ product.url }}">
+          {% if product.featured_image %}{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}{% else %}{% render 'bottle', kind: product.type, label: product.title %}{% endif %}
+          <h3>{{ product.title | escape }}</h3>
+        </a>
+        <p>{{ product.price | money }}</p>
+        {% form 'product', product, data-add: true %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button class="btn" type="submit">Add to bag</button>
+        {% endform %}
+      </article>
+    {% else %}
+      <p>Pick a collection in the theme editor to fill this shelf.</p>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Product shelf", "settings": [
+  { "type": "text", "id": "heading", "label": "Heading", "default": "The whole routine fits on one shelf" },
+  { "type": "collection", "id": "collection", "label": "Collection" }
+], "presets": [{ "name": "Product shelf" }] }
+{% endschema %}

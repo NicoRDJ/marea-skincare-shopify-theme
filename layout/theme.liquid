@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <header class="top"><a class="brand" href="{{ routes.root_url }}">marea</a><nav><a href="#shelf">Shop</a><a href="#inside">Ingredients</a><a href="{{ routes.cart_url }}">Bag <b id="bag-count">{{ cart.item_count }}</b></a></nav></header>
+  <main>{{ content_for_layout }}</main>
+  <footer class="foot">Concept demo. Marea is a fictional skincare brand.</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

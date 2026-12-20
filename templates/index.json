@@ -1,0 +1,10 @@
+{ "sections": {
+  "hero": { "type": "day-cycle" },
+  "shelf": { "type": "shelf", "settings": { "collection": "all" } },
+  "inside": { "type": "ingredients",
+    "blocks": {
+      "a": { "type": "ingredient", "settings": { "name": "Sea kelp extract", "text": "Holds water at the surface, so skin feels comfortable for longer." } },
+      "b": { "type": "ingredient", "settings": { "name": "Niacinamide", "text": "Helps even out the look of tone and pores." } },
+      "c": { "type": "ingredient", "settings": { "name": "Squalane", "text": "A light oil that softens without feeling heavy." } } },
+    "block_order": ["a", "b", "c"] } },
+  "order": ["hero", "shelf", "inside"] }

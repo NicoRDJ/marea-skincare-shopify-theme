@@ -1,0 +1,12 @@
+<section class="wrap inside reveal" id="inside">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  {% for block in section.blocks %}
+    <details {{ block.shopify_attributes }} {% if forloop.first %}open{% endif %}><summary>{{ block.settings.name | escape }}</summary><p>{{ block.settings.text | escape }}</p></details>
+  {% endfor %}
+</section>
+{% schema %}
+{ "name": "Ingredients",
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "What is inside" }],
+  "blocks": [{ "type": "ingredient", "name": "Ingredient", "settings": [{ "type": "text", "id": "name", "label": "Name" }, { "type": "textarea", "id": "text", "label": "Description" }] }],
+  "presets": [{ "name": "Ingredients" }] }
+{% endschema %}

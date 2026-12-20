@@ -1,0 +1,15 @@
+<section class="product">
+  <div class="art">{% if product.featured_image %}{{ product.featured_image | image_url: width: 900 | image_tag }}{% else %}{% render 'bottle', kind: product.type, label: product.title %}{% endif %}</div>
+  <div>
+    <h1>{{ product.title | escape }}</h1>
+    <p>{{ product.price | money }}</p>
+    <div>{{ product.description }}</div>
+    {% form 'product', product, data-add: true %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Product" }
+{% endschema %}
