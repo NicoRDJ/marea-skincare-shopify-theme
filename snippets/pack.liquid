@@ -1,0 +1,9 @@
+{% comment %} The product photo, or the bundled render that matches the product type (serum, cream or mist). {% endcomment %}
+{% if product.featured_image %}
+  {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'pack' }}
+{% else %}
+  {% assign kind = product.type | downcase %}
+  {% unless kind == 'cream' or kind == 'mist' %}{% assign kind = 'serum' %}{% endunless %}
+  {% capture file %}marea-{{ kind }}.webp{% endcapture %}
+  <img class="pack" src="{{ file | asset_url }}" width="900" height="1200" alt="{{ product.title | escape }}" loading="lazy">
+{% endif %}

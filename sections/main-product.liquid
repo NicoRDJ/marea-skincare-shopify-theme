@@ -1,15 +1,20 @@
 <section class="product">
-  <div class="art">{% if product.featured_image %}{{ product.featured_image | image_url: width: 900 | image_tag }}{% else %}{% render 'bottle', kind: product.type, label: product.title %}{% endif %}</div>
-  <div>
+  <div class="art">{% render 'pack', product: product %}</div>
+  <div class="info">
     <h1>{{ product.title | escape }}</h1>
-    <p>{{ product.price | money }}</p>
+    <p class="price">{{ product.price | money }}</p>
     <div>{{ product.description }}</div>
     {% form 'product', product, data-add: true %}
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-      <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
+      <div class="buy">
+        <div class="stepper"><button type="button" data-step="-1" aria-label="One less">−</button><input type="number" name="quantity" value="1" min="1" max="10" aria-label="Quantity"><button type="button" data-step="1" aria-label="One more">+</button></div>
+        <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
+      </div>
     {% endform %}
+    <details open><summary>How to use</summary><p>{{ section.settings.use | escape }}</p></details>
+    <details><summary>Patch test first</summary><p>Try a little on the inside of your arm for a day before using it on your face.</p></details>
   </div>
 </section>
 {% schema %}
-{ "name": "Product" }
+{ "name": "Product", "settings": [{ "type": "textarea", "id": "use", "label": "How to use", "default": "Apply to clean skin, morning and night. Let each layer settle for a minute before the next." }] }
 {% endschema %}

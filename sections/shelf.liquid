@@ -3,15 +3,15 @@
   <div class="shelf">
     {% assign items = collections[section.settings.collection].products %}
     {% for product in items limit: 3 %}
-      <article class="card">
+      <article class="card" data-kind="{{ product.type | downcase }}" data-id="{{ product.selected_or_first_available_variant.id }}" data-title="{{ product.title | escape }}" data-price="{{ product.price }}">
         <a href="{{ product.url }}">
-          {% if product.featured_image %}{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy' }}{% else %}{% render 'bottle', kind: product.type, label: product.title %}{% endif %}
+          {% render 'pack', product: product %}
           <h3>{{ product.title | escape }}</h3>
         </a>
         <p>{{ product.price | money }}</p>
         {% form 'product', product, data-add: true %}
           <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-          <button class="btn" type="submit">Add to bag</button>
+          <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
         {% endform %}
       </article>
     {% else %}

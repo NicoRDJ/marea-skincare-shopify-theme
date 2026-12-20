@@ -1,12 +1,23 @@
 <section class="wrap inside reveal" id="inside">
   <h2>{{ section.settings.heading | escape }}</h2>
-  {% for block in section.blocks %}
-    <details {{ block.shopify_attributes }} {% if forloop.first %}open{% endif %}><summary>{{ block.settings.name | escape }}</summary><p>{{ block.settings.text | escape }}</p></details>
-  {% endfor %}
+  <div class="swatches">
+    {% for block in section.blocks %}
+      {% capture file %}marea-tex-{{ block.settings.texture | default: 'cream' }}.webp{% endcapture %}
+      <article {{ block.shopify_attributes }}>
+        <div class="swatch"><img src="{{ file | asset_url }}" width="900" height="900" alt="" loading="lazy"></div>
+        <h3>{{ block.settings.name | escape }}</h3>
+        <p>{{ block.settings.text | escape }}</p>
+      </article>
+    {% endfor %}
+  </div>
 </section>
 {% schema %}
 { "name": "Ingredients",
   "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "What is inside" }],
-  "blocks": [{ "type": "ingredient", "name": "Ingredient", "settings": [{ "type": "text", "id": "name", "label": "Name" }, { "type": "textarea", "id": "text", "label": "Description" }] }],
+  "blocks": [{ "type": "ingredient", "name": "Ingredient", "settings": [
+    { "type": "text", "id": "name", "label": "Name" },
+    { "type": "textarea", "id": "text", "label": "Description" },
+    { "type": "select", "id": "texture", "label": "Texture", "options": [{ "value": "cream", "label": "Cream" }, { "value": "oil", "label": "Oil" }, { "value": "kelp", "label": "Kelp" }], "default": "cream" }
+  ] }],
   "presets": [{ "name": "Ingredients" }] }
 {% endschema %}

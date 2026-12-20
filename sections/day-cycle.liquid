@@ -1,25 +1,26 @@
 <section class="cycle">
-  <div class="orb" aria-hidden="true"></div>
-  <div>
+  <div class="copy">
+    <p class="kicker">{{ section.settings.kicker | escape }}</p>
     <h1>{{ section.settings.heading | escape }}</h1>
     <p class="lead">{{ section.settings.text | escape }}</p>
     <div class="dial" role="group" aria-label="Choose your routine">
       <button type="button" data-time="am" aria-pressed="true">☀ Morning</button>
       <button type="button" data-time="pm" aria-pressed="false">☾ Night</button>
     </div>
-    <ol class="ritual" data-ritual="am"><li>Rinse with the sea mist</li><li>Three drops of glow serum</li><li>Cream, then sunscreen</li></ol>
+    <ol class="ritual" data-ritual="am"><li>Mist to wake the skin</li><li>Three drops of glow serum</li><li>A light layer of cream, then sunscreen</li></ol>
     <ol class="ritual" data-ritual="pm" hidden><li>Cleanse the day off</li><li>Press in the glow serum</li><li>A thick layer of night cream</li></ol>
   </div>
-  <div class="stage" aria-hidden="true">
-    {% render 'bottle', kind: 'mist', label: 'sea mist' %}
-    {% render 'bottle', kind: 'serum', label: 'glow serum' %}
-    {% render 'bottle', kind: 'cream', label: 'night cream' %}
+  <div class="scene">
+    <img class="day" src="{{ 'marea-hero-day.webp' | asset_url }}" width="1800" height="1700" alt="Marea sea mist, glow serum and night cream on stone plinths">
+    <img class="night-view" src="{{ 'marea-hero-night.webp' | asset_url }}" width="1800" height="1700" alt="">
   </div>
   <svg class="tide" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c240-60 480 60 720 0s480-60 720 0v80H0Z"/></svg>
+  <svg class="tide second" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80c240 50 480-50 720 0s480 50 720 0v70H0Z"/></svg>
 </section>
 {% schema %}
 { "name": "Day cycle hero", "settings": [
+  { "type": "text", "id": "kicker", "label": "Small line", "default": "Three products · two routines" },
   { "type": "text", "id": "heading", "label": "Heading", "default": "Skin keeps time like the tide." },
-  { "type": "textarea", "id": "text", "label": "Text", "default": "Three products, two routines. Flip between morning and night to see which goes on first." }
+  { "type": "textarea", "id": "text", "label": "Text", "default": "Flip between morning and night to see what goes on, and in which order." }
 ], "presets": [{ "name": "Day cycle hero" }] }
 {% endschema %}

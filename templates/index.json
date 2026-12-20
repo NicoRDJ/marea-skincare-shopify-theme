@@ -1,10 +1,11 @@
 { "sections": {
   "hero": { "type": "day-cycle" },
   "shelf": { "type": "shelf", "settings": { "collection": "all" } },
+  "routine": { "type": "routine" },
   "inside": { "type": "ingredients",
     "blocks": {
-      "a": { "type": "ingredient", "settings": { "name": "Sea kelp extract", "text": "Holds water at the surface, so skin feels comfortable for longer." } },
-      "b": { "type": "ingredient", "settings": { "name": "Niacinamide", "text": "Helps even out the look of tone and pores." } },
-      "c": { "type": "ingredient", "settings": { "name": "Squalane", "text": "A light oil that softens without feeling heavy." } } },
+      "a": { "type": "ingredient", "settings": { "name": "Sea kelp extract", "text": "Holds water at the surface, so skin feels comfortable for longer.", "texture": "kelp" } },
+      "b": { "type": "ingredient", "settings": { "name": "Niacinamide", "text": "Helps even out the look of tone and pores.", "texture": "cream" } },
+      "c": { "type": "ingredient", "settings": { "name": "Squalane", "text": "A light oil that softens without feeling heavy.", "texture": "oil" } } },
     "block_order": ["a", "b", "c"] } },
-  "order": ["hero", "shelf", "inside"] }
+  "order": ["hero", "shelf", "routine", "inside"] }

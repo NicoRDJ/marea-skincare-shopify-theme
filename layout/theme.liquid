@@ -3,14 +3,31 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ page_title }}</title>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ content_for_header }}
 </head>
-<body>
-  <header class="top"><a class="brand" href="{{ routes.root_url }}">marea</a><nav><a href="#shelf">Shop</a><a href="#inside">Ingredients</a><a href="{{ routes.cart_url }}">Bag <b id="bag-count">{{ cart.item_count }}</b></a></nav></header>
+<body data-free-shipping="6000">
+  <header class="top">
+    <a class="brand" href="{{ routes.root_url }}">marea</a>
+    <nav>
+      <a href="{{ routes.root_url }}#shelf">Shop</a>
+      <a href="{{ routes.root_url }}#routine">Your routine</a>
+      <a href="{{ routes.root_url }}#inside">Ingredients</a>
+      <a href="{{ routes.cart_url }}" data-open-bag>Bag <b id="bag-count">{{ cart.item_count }}</b></a>
+    </nav>
+  </header>
   <main>{{ content_for_layout }}</main>
-  <footer class="foot">Concept demo. Marea is a fictional skincare brand.</footer>
+  <footer class="foot"><p class="brand">marea</p><p>Concept demo. Marea is a fictional skincare brand and nothing is really for sale.</p></footer>
+  <dialog class="bag" aria-label="Your bag">
+    <header><h2>Your bag</h2><button type="button" class="x" data-close aria-label="Close">✕</button></header>
+    <p class="ship"><span id="ship-text"></span><i><b id="ship-bar"></b></i></p>
+    <ul id="bag-items"></ul>
+    <div class="bag-foot">
+      <p><span>Subtotal</span><strong id="bag-total"></strong></p>
+      <form action="{{ routes.cart_url }}" method="post"><button class="btn" name="checkout">{{ 'cart.checkout' | t }}</button></form>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 </body>
